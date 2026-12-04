@@ -93,3 +93,15 @@ outra máquina, copie o conteúdo de `.git/hooks/pre-commit`.
 
 Sem o script, também dá para usar `Ctrl+P > Salvar como PDF` no navegador:
 o CSS de impressão (`@media print` em `style.css`) já formata o layout de currículo.
+
+## Estrutura
+
+```
+index.html, style.css, script.js   site (também é a fonte do PDF)
+assets/                            fontes, imagem social e PDF do currículo
+scripts/                           export-cv.mjs, configure-public-url.mjs
+  cv.local.example.json            modelo; copie para cv.local.json (não versionado)
+docs/                              PUBLICACAO.md e REVISAO.md
+```
+
+Depois de editar o conteúdo do `index.html`, rode `node scripts/export-cv.mjs` para manter o PDF em sincronia.

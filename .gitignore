@@ -1,0 +1,19 @@
+# Publica apenas o necessário para o site funcionar.
+/*
+!/.gitignore
+!/index.html
+!/style.css
+!/script.js
+!/README.md
+!/docs/
+!/scripts/
+!/assets/
+/assets/*
+!/assets/fonts/
+!/assets/social-card.png
+!/assets/social-card.svg
+!/assets/CV-joaotorres-*.pdf
+
+# Dados privados e saídas locais
+/scripts/cv.local.json
+/cv-output/
