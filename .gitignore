@@ -17,3 +17,4 @@
 # Dados privados e saídas locais
 /scripts/cv.local.json
 /cv-output/
+/docs/review-rebase/
