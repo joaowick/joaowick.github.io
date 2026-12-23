@@ -3,6 +3,17 @@
  * Vanilla JavaScript (ES6+)
  */
 
+// Textos da interface no idioma da página (index.html em português, en/index.html em inglês)
+const TEXT = document.documentElement.lang.startsWith('en') ? {
+  toLight: 'Switch to light theme', toDark: 'Switch to dark theme',
+  darkOn: 'Dark theme on', lightOn: 'Light theme on',
+  openMenu: 'Open navigation menu', closeMenu: 'Close navigation menu'
+} : {
+  toLight: 'Ativar tema claro', toDark: 'Ativar tema escuro',
+  darkOn: 'Tema escuro ativado', lightOn: 'Tema claro ativado',
+  openMenu: 'Abrir menu de navegação', closeMenu: 'Fechar menu de navegação'
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initMobileMenu();
@@ -32,7 +43,7 @@ function initTheme() {
   const applyTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.style.colorScheme = theme;
-    const label = theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro';
+    const label = theme === 'dark' ? TEXT.toLight : TEXT.toDark;
     themeToggle.setAttribute('aria-label', label);
     themeToggle.title = label;
   };
@@ -46,7 +57,7 @@ function initTheme() {
     } catch {
       // Keep the explicit choice for this page even without persistent storage.
     }
-    showToast(selectedTheme === 'dark' ? 'Tema escuro ativado' : 'Tema claro ativado');
+    showToast(selectedTheme === 'dark' ? TEXT.darkOn : TEXT.lightOn);
   });
 
   systemTheme.addEventListener('change', (e) => {
@@ -71,11 +82,11 @@ function initMobileMenu() {
     if (newState) {
       nav.classList.add('open');
       menuToggle.setAttribute('aria-expanded', 'true');
-      menuToggle.setAttribute('aria-label', 'Fechar menu de navegação');
+      menuToggle.setAttribute('aria-label', TEXT.closeMenu);
     } else {
       nav.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+      menuToggle.setAttribute('aria-label', TEXT.openMenu);
     }
   };
 

@@ -94,10 +94,19 @@ outra máquina, copie o conteúdo de `.git/hooks/pre-commit`.
 Sem o script, também dá para usar `Ctrl+P > Salvar como PDF` no navegador:
 o CSS de impressão (`@media print` em `style.css`) já formata o layout de currículo.
 
+## Versão em inglês
+
+Os botões **PT** e **US** do cabeçalho alternam entre `index.html` e `en/index.html`.
+As duas páginas usam o mesmo `style.css` e `script.js`, mas o texto é separado:
+ao mudar uma experiência em português, atualize também a página em inglês.
+O botão **Download CV** baixa `assets/CV-joaotorres-EN.pdf`, que não tem telefone
+e não é gerado pelo `export-cv.mjs`.
+
 ## Estrutura
 
 ```
 index.html, style.css, script.js   site (também é a fonte do PDF)
+en/index.html                      site em inglês
 assets/                            fontes, imagem social e PDF do currículo
 scripts/                           export-cv.mjs, configure-public-url.mjs
   cv.local.example.json            modelo; copie para cv.local.json (não versionado)
